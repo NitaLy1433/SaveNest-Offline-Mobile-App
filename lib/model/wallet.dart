@@ -16,5 +16,18 @@ class Wallet{
   void removeTransaction(Transaction transaction){
     transactions.remove(transaction);
   }
-  
+
+  double totalIncome() {
+    return transactions
+        .where((t) => t.type == TransactionType.income)
+        .fold(0.0, (total, t) => total + t.amount);
+  }
+
+  double totalExpenses() {
+    return transactions
+        .where((t) => t.type == TransactionType.expense)
+        .fold(0.0, (total, t) => total + t.amount);
+  }
+
+  double get balance => totalIncome() - totalExpenses();
 }
